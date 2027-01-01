@@ -51,4 +51,5 @@ test('UUID handling', () => {
   assert.deepEqual(r.invalid, ['nope']);
   assert.ok(DEFAULT_SERVICES.includes(r.valid[2]));
   assert.equal(nameOf(r.valid[2]), 'Wahoo EE07');
+  assert.equal(nameOf('ce060031-43e5-11e4-916c-0800200c9a66'), 'Concept2 0031');
 });

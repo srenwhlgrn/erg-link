@@ -43,11 +43,14 @@ The steps for each machine are on the page under "Test instructions". Export one
 
 - An [nRF Connect scan of an AirBike Elite](https://forums.trainerday.com/t/connecting-to-assault-airbike-elite/6833) from 2022 shows battery, device information and the Wahoo services `A026EE01`, `EE03` and `EE07`. It shows no FTMS and no Cycling Power. Other models and firmware may differ.
 - [qdomyos-zwift](https://github.com/cagnulein/qdomyos-zwift/blob/master/src/devices/truetreadmill/truetreadmill.cpp) reads speed from devices named "ASSAULT TREADMILL" through service `A026EE07`, characteristic `A026E01D`. It lists "ASSAULTRUNNER" devices as FTMS, so both types may exist.
-- Neither has been checked against our machines. The page shows Wahoo data as raw hex and does not interpret it.
+- [Airbike](https://github.com/aprofrudd/Airbike) lists the Assault Bike Pro as FTMS and the AirRunner as Wahoo. For the AirRunner it subscribes to `A026E004` and first writes an unlock command to `A026E002`. qdomyos-zwift does not write anything for its Assault treadmill.
+- Rogue's Echo Bike goes blank when an app connects, and [Enter brings the data back](https://help.erg.zone/article/351-echo-bike-how-to-connect). Whether Assault consoles do the same is unknown. The Elite, Pro X and AirRunner guides mention no display setting for it.
+- None of this has been checked against our machines. The page shows Wahoo data as raw hex and does not interpret it.
 
 ## Sources
 
 - UUIDs: [Bluetooth Assigned Numbers](https://bitbucket.org/bluetooth-SIG/public/src/main/assigned_numbers/uuids/)
 - Packet layouts: GATT Specification Supplement (2026-12-18) and [Fitness Machine Service 1.0](https://www.bluetooth.com/specifications/specs/fitness-machine-service-1-0/)
+- Concept2 UUIDs: [PM Bluetooth Smart Communication Interface Definition 1.30](http://www.concept2.cn/files/pdf/us/monitors/PM5_BluetoothSmartInterfaceDefinition.pdf)
 - Wahoo publishes no list of its UUIDs. The page requests the whole block `A026EE01` to `A026EE1F`, which covers every Wahoo service found in the sources above.
 - The serial number (0x2A25) is missing on purpose: browsers [block it](https://github.com/WebBluetoothCG/registries/blob/master/gatt_blocklist.txt).

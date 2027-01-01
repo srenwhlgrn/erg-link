@@ -44,7 +44,8 @@
     <li>Close the Assault, Wahoo and Zwift apps. The console may accept only one connection.</li>
     <li>Tap Clear log before each machine, so you get one file per machine.</li>
     <li>Tap Connect, then press the Bluetooth button on the console at once. Pick the device whose name starts with “Assault”.</li>
-    <li>Wait for “Listening”. Then look at the console and answer the display question below.</li>
+    <li>Wait for “Listening”. Then look at the console. If the display is blank, press Enter on the console and wait 5 s. If it is still blank, press Start.</li>
+    <li>Answer the display question below, and write which button helped.</li>
     <li>A second phone filming the console gives the best comparison. Start the film with this page's clock in view.</li>
   </ol>
   <h3>AirRunner (about 5 minutes)</h3>
@@ -64,6 +65,13 @@
     <li>Wait 30 s, then press Stop on the console. Save a marker with the note “stop”.</li>
     <li>Tap Disconnect, answer the display question again if anything changed, then export.</li>
   </ol>
+  <h3>Concept2 (optional, about 3 minutes)</h3>
+  <ol>
+    <li>Close ErgData. The PM5 accepts one app at a time.</li>
+    <li>On the PM5, press Connect. Then tap Connect here and pick the PM5.</li>
+    <li>Go back to the PM5 main menu, choose Just Row and row for 2 minutes. Save a marker when you stop.</li>
+    <li>Answer the display question, tap Disconnect, then export.</li>
+  </ol>
 </details>
 
 <form id="displayForm">
@@ -72,7 +80,9 @@
     <select name="display" required>
       <option value="">Choose…</option>
       <option value="keeps counting">Keeps counting as normal</option>
-      <option value="blank">Goes blank</option>
+      <option value="blank, back after Enter">Goes blank, comes back with Enter</option>
+      <option value="blank, back after Start">Goes blank, comes back with Start</option>
+      <option value="blank">Goes blank and stays blank</option>
       <option value="frozen">Freezes</option>
       <option value="other">Something else (describe)</option>
     </select>

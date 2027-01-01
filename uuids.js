@@ -16,6 +16,10 @@ export const SIG_SERVICES = {
 const WAHOO_SERVICES = Array.from({ length: 0x1f }, (_, i) =>
   'a026ee' + (i + 1).toString(16).padStart(2, '0') + WAHOO_BASE);
 
+// Concept2 PM5: device information, control, rowing (PM Bluetooth Interface Definition 1.30).
+const C2_BASE = '-43e5-11e4-916c-0800200c9a66';
+const C2_SERVICES = ['ce060010', 'ce060020', 'ce060030'].map((id) => id + C2_BASE);
+
 const CHARACTERISTICS = {
   '2a19': 'Battery Level',
   '2a23': 'System ID',
@@ -67,6 +71,7 @@ export function shortUuid(uuid) {
 export function nameOf(uuid) {
   const s = shortUuid(uuid);
   if (s.endsWith(WAHOO_BASE)) return 'Wahoo ' + s.slice(4, 8).toUpperCase();
+  if (s.endsWith(C2_BASE)) return 'Concept2 ' + s.slice(4, 8).toUpperCase();
   return SIG_SERVICES[s] || CHARACTERISTICS[s] || 'Unknown';
 }
 
@@ -79,4 +84,4 @@ export function parseExtra(text) {
   return { valid, invalid };
 }
 
-export const DEFAULT_SERVICES = [...Object.keys(SIG_SERVICES).map(toFullUuid), ...WAHOO_SERVICES];
+export const DEFAULT_SERVICES = [...Object.keys(SIG_SERVICES).map(toFullUuid), ...WAHOO_SERVICES, ...C2_SERVICES];
