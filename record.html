@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Erg Link recorder</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="record.css">
+</head>
+<body>
+<p id="status" role="status">Not connected</p>
+<p id="warning" class="warn" role="alert" hidden></p>
+
+<div id="numbers">
+  <div class="wide"><b id="time">0:00</b></div>
+  <div><b id="distance">–</b><span>km</span></div>
+  <div><b id="speed">–</b><span id="speedUnit">km/h</span></div>
+  <div><b id="hr">–</b><span>bpm</span></div>
+  <div><b id="power">–</b><span>watts</span></div>
+  <div><b id="cadence">–</b><span id="cadenceUnit">rpm</span></div>
+  <div><b id="kcal">–</b><span>kcal</span></div>
+</div>
+
+<div class="row big">
+  <button id="connect" class="primary">Connect</button>
+  <button id="start" class="primary" disabled>Start</button>
+</div>
+
+<fieldset>
+  <legend>Heart rate</legend>
+  <label><input type="radio" name="hrMode" value="machine" checked> From the machine (strap paired to the console)</label>
+  <label><input type="radio" name="hrMode" value="strap"> From a strap connected to this phone</label>
+  <div id="strapRow" hidden><button id="strap">Connect strap</button> <span id="strapStatus">Not connected</span></div>
+  <p id="hrHint" hidden>The machine is not sending heart rate. Pair the strap with the console, or connect it to this phone instead.</p>
+</fieldset>
+
+<section>
+  <h2>Saved workouts</h2>
+  <div id="saved"></div>
+</section>
+<p><a href="index.html">Bluetooth diagnostics</a></p>
+<script type="module" src="record.js"></script>
+</body>
+</html>
