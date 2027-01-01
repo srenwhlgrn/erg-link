@@ -1,0 +1,6 @@
+{
+  "name": "erg-link",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test" }
+}

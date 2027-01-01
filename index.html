@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assault Bluetooth diagnostics</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Assault Bluetooth diagnostics <span id="clock"></span></h1>
+  <p id="status" role="status">Not connected</p>
+  <p id="warning" class="warn" role="alert" hidden></p>
+  <div class="row">
+    <button id="connect" class="primary">Connect</button>
+    <button id="marker">Marker</button>
+  </div>
+</header>
+
+<form id="markerForm" hidden>
+  <h2>Marker at <span id="markerTime"></span></h2>
+  <p>The time was stored when you tapped Marker. Type what the display showed then. Leave out what you did not see, and include units.</p>
+  <div class="grid">
+    <label>Time <input name="time" placeholder="3:25" autocomplete="off"></label>
+    <label>Distance <input name="distance" placeholder="0.52 km" autocomplete="off"></label>
+    <label>Speed or pace <input name="speed" placeholder="12.4 km/h" autocomplete="off"></label>
+    <label>Watts <input name="watts" inputmode="decimal" autocomplete="off"></label>
+    <label>Calories <input name="calories" inputmode="decimal" autocomplete="off"></label>
+    <label>RPM <input name="rpm" inputmode="decimal" autocomplete="off"></label>
+  </div>
+  <label>Note <input name="note" placeholder="pressed Start, stopped, ..." autocomplete="off"></label>
+  <div class="row">
+    <button class="primary">Save marker</button>
+    <button type="button" id="markerCancel">Cancel</button>
+  </div>
+</form>
+
+<details>
+  <summary>Test instructions</summary>
+  <h3>Both machines</h3>
+  <ol>
+    <li>iPhone: open this page in Bluefy, allow Bluetooth, and set Settings › Display &amp; Brightness › Auto-Lock to Never. Keep Bluefy in front.</li>
+    <li>Close the Assault, Wahoo and Zwift apps. The console may accept only one connection.</li>
+    <li>Tap Clear log before each machine, so you get one file per machine.</li>
+    <li>Tap Connect, then press the Bluetooth button on the console at once. Pick the device whose name starts with “Assault”.</li>
+    <li>Wait for “Listening”. Then look at the console and answer the display question below.</li>
+    <li>A second phone filming the console gives the best comparison. Start the film with this page's clock in view.</li>
+  </ol>
+  <h3>AirRunner (about 5 minutes)</h3>
+  <ol>
+    <li>Stand still for 20 s. Press Start on the console if it has one. Save a marker with the note “start”.</li>
+    <li>Walk at a steady pace for 1 minute, then jog steadily for 1 minute.</li>
+    <li>Do not type while running. Hold the handrail, tap Marker once during each pace, and fill in the numbers after you step off. Only one marker can be open, so walk, step off and fill in, then jog.</li>
+    <li>Step off. When the belt has stopped, save a marker with the final time, distance and calories.</li>
+    <li>Wait 30 s, then press Stop on the console. Save a marker with the note “stop”.</li>
+    <li>Tap Disconnect, answer the display question again if anything changed, then export.</li>
+  </ol>
+  <h3>AssaultBike (about 5 minutes)</h3>
+  <ol>
+    <li>Sit still for 20 s. Press Start on the console if it has one. Save a marker with the note “start”.</li>
+    <li>Ride 1 minute easy at a steady RPM, 1 minute at a clearly higher RPM, then 20 s hard. Save a marker with RPM, watts and speed in each part.</li>
+    <li>Stop pedalling. When the fan has stopped, save a marker with the final time, distance and calories.</li>
+    <li>Wait 30 s, then press Stop on the console. Save a marker with the note “stop”.</li>
+    <li>Tap Disconnect, answer the display question again if anything changed, then export.</li>
+  </ol>
+</details>
+
+<form id="displayForm">
+  <h2>What does the machine's own display do while connected?</h2>
+  <label>Display
+    <select name="display" required>
+      <option value="">Choose…</option>
+      <option value="keeps counting">Keeps counting as normal</option>
+      <option value="blank">Goes blank</option>
+      <option value="frozen">Freezes</option>
+      <option value="other">Something else (describe)</option>
+    </select>
+  </label>
+  <label>Details <input name="details" placeholder="for example: only shows a Bluetooth icon" autocomplete="off"></label>
+  <button>Save answer</button>
+</form>
+
+<section>
+  <h2>Latest value per characteristic</h2>
+  <div id="latest"><p>Nothing received yet.</p></div>
+</section>
+
+<section>
+  <h2>Log (<span id="count">0</span> entries)</h2>
+  <div class="row">
+    <button id="export">Export JSON</button>
+    <button id="copy">Copy JSON</button>
+    <button id="clear">Clear log</button>
+  </div>
+  <label id="manual" hidden>Automatic copy failed. Select all of this text and copy it.
+    <textarea id="manualText" readonly rows="6"></textarea>
+  </label>
+  <p>The newest 100 entries are shown. The export contains all of them.</p>
+  <pre id="log"></pre>
+</section>
+
+<details>
+  <summary>Extra service UUIDs</summary>
+  <label>Services found with nRF Connect, separated by spaces or commas. They apply at the next Connect.
+    <textarea id="extra" rows="3" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="FFF0 or a full 128-bit UUID"></textarea>
+  </label>
+</details>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
