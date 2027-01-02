@@ -1,0 +1,10 @@
+#numbers { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; margin: 8px 0 12px; }
+#numbers div { border-bottom: 1px solid var(--line); min-width: 0; }
+#numbers .wide { grid-column: 1 / -1; }
+#numbers b { font-size: min(17vw, 130px); line-height: 1.05; font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
+#numbers .wide b { font-size: min(25vw, 190px); }
+#numbers span { display: block; margin-top: -4px; }
+.big button { flex: 1; min-height: 64px; font-size: 1.3rem; font-weight: 600; }
+button.stop { background: var(--warn); border-color: var(--warn); color: Canvas; }
+fieldset { border: 1px solid var(--line); border-radius: 8px; margin: 16px 0; }
+fieldset input { display: inline; width: auto; min-height: 0; margin-right: 6px; }
